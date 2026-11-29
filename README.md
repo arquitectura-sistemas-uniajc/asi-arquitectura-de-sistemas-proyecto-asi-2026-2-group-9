@@ -58,8 +58,9 @@ El principal reto arquitectónico consiste en garantizar una ingesta eficiente d
 - Observabilidad: Prometheus y Grafana.
 - Control de versiones: Git y GitHub.
 - Modelado de arquitectura: Draw.io.
-
-La incorporación de las tecnologías se realizará progresivamente de acuerdo con los requerimientos de cada hito del proyecto.
+- Cola de mensajes: RabbitMQ.
+- Procesamiento asíncrono: Worker desarrollado con Node.js.
+- Almacenamiento temporal del simulador: SQLite.
 
 ## 9. Documentación del proyecto
 
@@ -79,6 +80,9 @@ La incorporación de las tecnologías se realizará progresivamente de acuerdo c
 ### Decisiones arquitectónicas
 
 - [Registros de decisiones arquitectónicas (ADR)](docs/adr/)
+- [ADR-001 - Selección del estilo arquitectónico](docs/adr/0001-arquitectura-modular.md)
+- [ADR-002 - Particionamiento temporal, retención y agregación de mediciones](docs/adr/0002-particionamiento-retencion.md)
+- [ADR-003 - Procesamiento asíncrono y recuperación de mediciones](docs/adr/0003-procesamiento-asincrono.md)
 
 ### Manual y despliegue
 
