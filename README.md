@@ -118,6 +118,12 @@ de costos en AWS.
 - [Reconocimiento de servicios AWS](evidencias/aws-reconocimiento.md)
 - [Evidencias de configuración AWS](evidencias/)
 
+### Infraestructura y despliegue
+
+- [Diagrama de red](docs/arquitectura/red.png)
+- [Plan de red](docs/arquitectura/red.md)
+- [Diagrama de despliegue](docs/arquitectura/despliegue.png)
+
 ## 10. Estado del proyecto
 
 Hito 1 - Diseño de arquitectura y construcción de la aplicación base.

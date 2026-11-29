@@ -1,0 +1,145 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="h91XECh6MlPchWdWhiX4">
+    <mxGraphModel dx="2415" dy="1325" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="2100" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-71" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;fontColor=#ffffff;strokeColor=light-dark(#000000,#585858);strokeWidth=3;dashed=1;dashPattern=8 8;" value="" vertex="1">
+          <mxGeometry height="1564" width="1211" x="78" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-73" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;fontColor=#ffffff;strokeColor=light-dark(#000000,#585858);strokeWidth=2;dashed=1;dashPattern=8 8;" value="" vertex="1">
+          <mxGeometry height="711" width="987" x="173" y="1192" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-72" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;fontColor=#ffffff;strokeColor=light-dark(#000000,#0000FF);strokeWidth=2;dashed=1;dashPattern=8 8;" value="" vertex="1">
+          <mxGeometry height="1447" width="1132" x="117" y="528" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-40" edge="1" parent="1" source="AaaGGWoNUkINDPWn2t4e-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#000000,#585858);curveGeometry=1;curved=1;" target="AaaGGWoNUkINDPWn2t4e-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-42" connectable="0" parent="AaaGGWoNUkINDPWn2t4e-40" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#CBC9DD,#000000);" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Solicitudes HTTP y JSON&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;TCP 80&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1291" y="-1" as="geometry">
+            <mxPoint x="7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#808080);" value="&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;Usuarios y sensores simulados&lt;/span&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;[Clientes externos]&lt;/span&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;Consultan y envían mediciones&lt;/span&gt;" vertex="1">
+          <mxGeometry height="148" width="191" x="422" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-41" edge="1" parent="1" source="AaaGGWoNUkINDPWn2t4e-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#000000,#585858);curveGeometry=1;curved=1;" target="AaaGGWoNUkINDPWn2t4e-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-43" connectable="0" parent="AaaGGWoNUkINDPWn2t4e-41" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#CBC9DD,#000000);" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Administración remota&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;SSH TCP 22&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.3309" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#808080);" value="&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;Administrador del proyecto&lt;/span&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;[Equipo autorizado]&lt;/span&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;Acceso desde IP pública propia&lt;/span&gt;" vertex="1">
+          <mxGeometry height="156" width="191" x="740" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-68" edge="1" parent="1" source="AaaGGWoNUkINDPWn2t4e-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#000000,#585858);curveGeometry=1;curved=1;" target="AaaGGWoNUkINDPWn2t4e-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-69" connectable="0" parent="AaaGGWoNUkINDPWn2t4e-68" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#CBC9DD,#000000);" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Tráfico IPv4 público&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1099" y="1" as="geometry">
+            <mxPoint x="-57" y="-62" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#808080);" value="&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;Internet&lt;/span&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;[Red pública]&lt;/span&gt;" vertex="1">
+          <mxGeometry height="79" width="158" x="599" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-46" edge="1" parent="1" source="AaaGGWoNUkINDPWn2t4e-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#000000,#585858);curveGeometry=1;curved=1;startArrow=openThin;startFill=0;endArrow=none;endFill=0;" target="AaaGGWoNUkINDPWn2t4e-29">
+          <mxGeometry relative="1" x="0.0016" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-64" connectable="0" parent="AaaGGWoNUkINDPWn2t4e-46" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#CBC9DD,#000000);" value="&lt;span&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Destino de la ruta&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;0.0.0.0/0&lt;/span&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0217" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#008A00,#367B45);fontColor=light-dark(#FFFFFF,#FFFFFF);strokeColor=#005700;" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;sensorcampus-igw&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;[Internet Gateway]&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Conexión de la VPC con internet&lt;/span&gt;" vertex="1">
+          <mxGeometry height="172" width="185" x="669" y="591" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-47" edge="1" parent="1" source="AaaGGWoNUkINDPWn2t4e-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;curveGeometry=1;curved=1;strokeColor=light-dark(#000000,#585858);" target="AaaGGWoNUkINDPWn2t4e-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-57" connectable="0" parent="AaaGGWoNUkINDPWn2t4e-47" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#CBC9DD,#000000);" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Asociada a subred pública&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1801" as="geometry">
+            <mxPoint x="17" y="-29" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-29" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#0050EF,#ABE4FF);fontColor=#ffffff;strokeColor=light-dark(#001DBC,#3E4C64);" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;sensorcampus-rt-public&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;[Tabla de enrutamiento pública]&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;10.0.0.0/16 - local&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;0.0.0.0/0 - Internet Gateway&lt;/span&gt;" vertex="1">
+          <mxGeometry height="204" width="213" x="813" y="897" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-55" edge="1" parent="1" source="AaaGGWoNUkINDPWn2t4e-30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#000000,#585858);curveGeometry=1;curved=1;" target="AaaGGWoNUkINDPWn2t4e-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-56" connectable="0" parent="AaaGGWoNUkINDPWn2t4e-55" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#CBC9DD,#000000);" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Asociada a subred privada&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0282" y="-6" as="geometry">
+            <mxPoint x="-3" y="-41" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-30" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#0050EF,#ABE4FF);fontColor=#ffffff;strokeColor=light-dark(#001DBC,#393E4F);" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;sensorcampus-rt-private&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;[Tabla de enrutamiento privada]&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;10.0.0.0/16 - local&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Sin ruta predeterminada a internet&lt;/span&gt;" vertex="1">
+          <mxGeometry height="204" width="213" x="246" y="897" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-32" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#99FFFF,#99FFFF);fontColor=#ffffff;strokeColor=light-dark(#001DBC,#000000);dashed=1;dashPattern=8 8;" value="" vertex="1">
+          <mxGeometry height="263" width="373" x="191" y="1262" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-34" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#0050EF,#CCFFCC);fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#FFFFFF,#000000);dashed=1;dashPattern=8 8;" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Espacio reservado&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;[Sin recursos desplegados]&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Futura separación de la&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;base de datos&lt;/span&gt;&lt;div&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Sin NAT Gateway&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="200" width="279" x="238" y="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-35" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#000000);" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px; white-space: nowrap;&quot;&gt;sensorcampus-private-subnet - 10.0.128.0/20&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="343" x="206" y="1274" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#F0F9F1,#B9E0A5);fontColor=#ffffff;strokeColor=light-dark(#2D7600,#5B8C3B);dashed=1;dashPattern=8 8;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="640" width="422" x="628" y="1243" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-50" edge="1" parent="1" source="AaaGGWoNUkINDPWn2t4e-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#000000,#585858);dashed=1;dashPattern=8 8;" target="AaaGGWoNUkINDPWn2t4e-38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-52" connectable="0" parent="AaaGGWoNUkINDPWn2t4e-50" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#CBC9DD,#000000);" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Control de tráfico&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;asociado a EC2&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1012" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-37" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#0050EF,#FFC062);fontColor=light-dark(#FFFFFF,#000000);strokeColor=light-dark(#FFFFFF,#9B4922);" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;sensorcampus-sg&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;[Security Group]&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;ENTRADA PERMITIDA&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;HTTP TCP 80 - 0.0.0.0/0&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;SSH TCP 22 - IP autorizada /32&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Sin reglas de entrada para&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;TCP 3000 y TCP 5432&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;SALIDA&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;Todo el tráfico permitido&lt;/span&gt;" vertex="1">
+          <mxGeometry height="227" width="323" x="677.5" y="1291" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#D66300,#E57300);fontColor=light-dark(#FFFFFF,#FFFFFF);strokeColor=light-dark(#FFFFFF,#000000);strokeWidth=2;" value="&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;sensorcampus-ec2&lt;/span&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;[Amazon EC2 - t3.micro]&lt;/span&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;Ubuntu Server 24.04 LTS&lt;/span&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;IPv4 pública asignada&lt;/span&gt;&lt;br style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;color: rgb(18, 18, 18); font-family: Recursive; font-size: 14px;&quot;&gt;IPv4 privada de la subred&lt;/span&gt;" vertex="1">
+          <mxGeometry height="227" width="232" x="723" y="1636" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-48" edge="1" parent="1" source="AaaGGWoNUkINDPWn2t4e-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#000000,#585858);curveGeometry=1;curved=1;" target="AaaGGWoNUkINDPWn2t4e-38">
+          <mxGeometry relative="1" x="0.1758" as="geometry">
+            <Array as="points">
+              <mxPoint x="1131.1999999999998" y="677" />
+              <mxPoint x="1131.1999999999998" y="1749.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-65" connectable="0" parent="AaaGGWoNUkINDPWn2t4e-48" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#CBC9DD,#000000);" value="&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;HTTP 80 y SSH 22&lt;/span&gt;&lt;br style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;&lt;span style=&quot;font-family: Recursive; font-size: 14px;&quot;&gt;según reglas de seguridad&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0091" y="-6" as="geometry">
+            <mxPoint x="6" y="-47" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-49" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#000000);" value="&lt;span style=&quot;color: rgb(255, 255, 255); font-family: Recursive; font-size: 14px; white-space: nowrap;&quot;&gt;sensorcampus-public-subnet - 10.0.0.0/20&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="343" x="667.5" y="1255" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-74" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#000000);" value="&lt;span style=&quot;color: rgb(255, 255, 255); font-family: Recursive; font-size: 14px; white-space: nowrap;&quot;&gt;&lt;b&gt;Zona de disponibilidad - us-east-1a&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="343" x="482" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-75" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#000000);" value="&lt;span style=&quot;color: rgb(255, 255, 255); font-family: Recursive; font-size: 14px; white-space: nowrap;&quot;&gt;&lt;b&gt;sensorcampus-vpc - CIDR 10.0.0.0/16&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="343" x="152" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-76" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#000000);" value="&lt;span style=&quot;color: rgb(255, 255, 255); font-family: Recursive; font-size: 14px; white-space: nowrap;&quot;&gt;&lt;b&gt;AWS Cloud - Región us-east-1&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="343" x="126" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-78" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#000000);" value="&lt;strong&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;SensorCampus — Plan de red en AWS — Hito 1&lt;/font&gt;&lt;/strong&gt;" vertex="1">
+          <mxGeometry height="30" width="455" x="26" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-79" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;i style=&quot;&quot;&gt;Infraestructura planificada para el Hito 1. Se utiliza una única instancia EC2 en la subred pública, con aislamiento de los servicios internos mediante el Security Group y Docker. La subred privada se reserva para futuras ampliaciones.&lt;/i&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="109" width="298" x="54" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="AaaGGWoNUkINDPWn2t4e-81" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#000000);" value="&lt;i&gt;&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Nota:&lt;/font&gt;&lt;/b&gt;&lt;/i&gt;" vertex="1">
+          <mxGeometry height="35" width="91" x="161" y="296" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
