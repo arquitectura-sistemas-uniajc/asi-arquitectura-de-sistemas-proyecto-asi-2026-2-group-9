@@ -89,6 +89,35 @@ El principal reto arquitectónico consiste en garantizar una ingesta eficiente d
 - [Manual de instalación y ejecución](MANUAL.md)
 - [Documentación del despliegue](docs/despliegue.md)
 
+## Región de trabajo en AWS
+
+La infraestructura de SensorCampus se desplegará en la región
+US East (N. Virginia), identificada como `us-east-1`.
+
+Todos los recursos regionales del proyecto serán creados en esta
+región, con el propósito de mantener centralizada la infraestructura,
+facilitar su administración y controlar los costos asociados.
+
+## Política de etiquetado de recursos AWS
+
+Todos los recursos creados para SensorCampus deberán contar
+con las siguientes etiquetas obligatorias:
+
+- **Proyecto:** SensorCampus.
+- **Owner:** Nombre del usuario IAM responsable de la
+  creación del recurso.
+
+Esta política permite identificar los recursos pertenecientes
+al proyecto, establecer responsabilidades, facilitar la
+administración de la infraestructura y apoyar el control
+de costos en AWS.
+
+## Configuración de AWS
+
+- [Configuración de la cuenta AWS](docs/aws-cuenta.md)
+- [Reconocimiento de servicios AWS](evidencias/aws-reconocimiento.md)
+- [Evidencias de configuración AWS](evidencias/)
+
 ## 10. Estado del proyecto
 
 Hito 1 - Diseño de arquitectura y construcción de la aplicación base.
