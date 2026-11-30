@@ -107,6 +107,24 @@ predeterminada hacia internet.
 Se mantiene la comunicación local dentro de la
 VPC para futuras ampliaciones de la infraestructura.
 
+### 7.3. Tabla de enrutamiento principal
+
+- Nombre: sensorcampus-rt-main.
+- ID: rtb-0fbf4f231e8d93da9.
+- Destino 10.0.0.0/16: local.
+- Estado de la ruta: Active.
+
+La tabla principal fue creada automáticamente
+por AWS durante el aprovisionamiento de la VPC.
+
+Las dos subredes del proyecto cuentan con
+asociaciones explícitas a sus respectivas
+tablas de enrutamiento.
+
+La tabla principal se conserva como configuración
+predeterminada de la VPC, sin una ruta hacia
+internet.
+
 ## 8. Grupo de seguridad
 
 - Nombre: sensorcampus-sg.
@@ -294,7 +312,25 @@ progresivamente en etapas posteriores.
 
 ## 15. Estado
 
-Plan de infraestructura diseñado.
+La infraestructura básica de red fue aprovisionada
+en AWS el 29 de noviembre de 2026.
 
-Pendiente de aprovisionamiento, verificación
-y validación mediante pruebas reales en AWS.
+Se crearon los siguientes recursos:
+
+- VPC personalizada.
+- Subred pública.
+- Subred privada.
+- Internet Gateway.
+- Tabla de enrutamiento pública.
+- Tabla de enrutamiento privada.
+- Tabla de enrutamiento principal.
+- Grupo de seguridad personalizado.
+
+Se verificaron las reglas de entrada y salida
+del grupo de seguridad.
+
+Queda pendiente la creación de la instancia EC2,
+la implementación de la aplicación, el despliegue
+y las pruebas de funcionamiento y aislamiento.
+
+[Evidencia del mapa de recursos](../despliegue/resource-map.png)

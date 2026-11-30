@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Página-1" id="h91XECh6MlPchWdWhiX4">
-    <mxGraphModel dx="2415" dy="1325" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="2100" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+    <mxGraphModel dx="2013" dy="1104" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="2100" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -138,6 +138,9 @@
         </mxCell>
         <mxCell id="AaaGGWoNUkINDPWn2t4e-81" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#000000);" value="&lt;i&gt;&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Nota:&lt;/font&gt;&lt;/b&gt;&lt;/i&gt;" vertex="1">
           <mxGeometry height="35" width="91" x="161" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="rMyGWjxKYi-KSCoRbkBs-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#0050EF,#ABE4FF);fontColor=#ffffff;strokeColor=light-dark(#001DBC,#393E4F);" value="&lt;font face=&quot;Recursive&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;sensorcampus-rt-main&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font face=&quot;Recursive&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;[Tabla de enrutamiento principal]&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Recursive&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Recursive&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;10.0.0.0/16 - local&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Recursive&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Sin ruta hacia internet&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Recursive&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font face=&quot;Recursive&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Sin asociación hacia las redes actuales&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="177" width="232" x="227" y="645" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

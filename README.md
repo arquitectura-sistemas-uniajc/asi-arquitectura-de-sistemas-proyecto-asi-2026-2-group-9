@@ -122,7 +122,10 @@ de costos en AWS.
 
 - [Diagrama de red](docs/arquitectura/red.png)
 - [Plan de red](docs/arquitectura/red.md)
-- [Diagrama de despliegue](docs/arquitectura/despliegue.png)
+- [Documentación del despliegue](docs/despliegue.md)
+- [Mapa de recursos AWS](docs/despliegue/resource-map.png)
+- [Reglas de entrada](docs/despliegue/security-group-inbound.png)
+- [Reglas de salida](docs/despliegue/security-group-outbound.png)
 
 ## 10. Estado del proyecto
 
