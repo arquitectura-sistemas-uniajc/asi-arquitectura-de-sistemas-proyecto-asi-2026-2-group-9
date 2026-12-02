@@ -1,386 +1,309 @@
-# Despliegue de SensorCampus en AWS
 
-## 1. Información general
+# Despliegue en AWS — SensorCampus
+
+## 1. Información general del despliegue
 
 - Proyecto: SensorCampus.
-- Grupo: G06.
-- Proveedor de infraestructura: Amazon Web Services.
+- Proveedor de nube: Amazon Web Services (AWS).
 - Región: us-east-1 (Norte de Virginia).
 - Zona de disponibilidad: us-east-1a.
-- Fecha de creación de la infraestructura: 29/11/2026.
-- Estado actual: Infraestructura de red aprovisionada.
-- Estado de la instancia EC2: Pendiente de creación.
-- Fecha de despliegue de la aplicación: Pendiente.
-- Dirección IPv4 pública de la instancia: Pendiente.
-
-## 2. Recursos de infraestructura
-
-### 2.1. VPC
-
-- Nombre: sensorcampus-vpc.
-- ID: vpc-02d617664b5c66b50.
-- CIDR IPv4: 10.0.0.0/16.
-- Estado: Available.
-- DNS Hostnames: Habilitado.
-- DNS Resolution: Habilitado.
-- VPC predeterminada: No.
-
-La VPC establece una red virtual independiente
-para alojar los recursos de SensorCampus.
-
-### 2.2. Subred pública
-
-- Nombre previsto: sensorcampus-public-subnet.
-- ID: subnet-066cfb342a651f74e.
-- CIDR: 10.0.0.0/20.
-- Zona de disponibilidad: us-east-1a.
-- Tabla de rutas: sensorcampus-rt-public.
-
-Esta subred alojará la instancia EC2 encargada
-de ejecutar la aplicación mediante Docker Compose.
-
-### 2.3. Subred privada
-
-- Nombre previsto: sensorcampus-private-subnet.
-- ID: subnet-0ca4f23799619609a.
-- CIDR: 10.0.128.0/20.
-- Zona de disponibilidad: us-east-1a.
-- Tabla de rutas: sensorcampus-rt-private.
-
-La subred privada queda reservada para futuras
-ampliaciones de la arquitectura.
-
-Durante el Hito 1 no se desplegarán recursos
-en esta subred.
-
-### 2.4. Internet Gateway
-
-- Nombre: sensorcampus-igw.
-- ID: igw-098d4e143d7a5efd7.
-- Estado: Asociado a sensorcampus-vpc.
-
-Permite la comunicación entre internet y los
-recursos autorizados de la subred pública.
-
-### 2.5. Tablas de enrutamiento
-
-Tabla pública:
-
-- Nombre: sensorcampus-rt-public.
-- ID: rtb-0945d0c5e88c5d39c.
-- Ruta local: 10.0.0.0/16.
-- Ruta prevista hacia internet: 0.0.0.0/0
-  mediante el Internet Gateway.
-
-Tabla privada:
-
-- Nombre: sensorcampus-rt-private.
-- ID: rtb-0d043a3feeadc77cb.
-- Ruta local prevista: 10.0.0.0/16.
-- Sin ruta predeterminada hacia internet.
-
-Tabla principal:
-
-- Nombre: sensorcampus-rt-main.
-- ID: rtb-0fbf4f231e8d93da9.
-- Ruta local verificada: 10.0.0.0/16.
-- Sin ruta predeterminada hacia internet.
-- Sin asociación a las dos subredes actuales.
-
-AWS creó automáticamente la tabla principal
-durante el aprovisionamiento de la VPC.
-
-Las subredes pública y privada cuentan con
-asociaciones explícitas a sus respectivas
-tablas de enrutamiento.
-
-### 2.6. NAT Gateway
-
-No se creó ningún NAT Gateway.
-
-Esta decisión permite reducir los costos
-de la infraestructura y mantener aislada
-la subred privada de internet.
-
-## 3. Grupo de seguridad
-
-- Nombre: sensorcampus-sg.
-- ID: sg-028d601ccda1c24ef.
-- VPC: sensorcampus-vpc.
-- Reglas de entrada: 2.
-- Reglas de salida: 1.
-- Estado: Creado y verificado.
-- Asociación a EC2: Pendiente.
-
-### 3.1. Reglas de seguridad
-
-| Dirección | Protocolo | Puerto | Origen o destino | Justificación |
-|---|---|---|---|---|
-| Entrada | TCP | 80 | 0.0.0.0/0 | Permitir el acceso HTTP mediante Nginx. |
-| Entrada | TCP | 22 | IPv4 autorizada /32 | Permitir la administración remota restringida. |
-| Salida | Todos | Todos | 0.0.0.0/0 | Descargar dependencias, imágenes Docker y actualizaciones. |
-
-No se configuraron reglas de entrada para
-los puertos TCP 3000 y TCP 5432.
-
-El puerto 3000 corresponde a la API REST
-y el puerto 5432 a PostgreSQL.
-
-Ambos servicios deberán comunicarse mediante
-la red interna de Docker, sin publicar sus
-puertos en la instancia EC2.
-
-### 3.2. Etiquetas
-
-- Name: sensorcampus-sg.
-- Proyecto: SensorCampus.
-- Owner: cristianbermeo.
-
-## 4. Instancia EC2
-
-Configuración prevista:
-
-- Nombre: sensorcampus-ec2.
-- Tipo de instancia: t3.micro.
-- CPU: 2 vCPU.
-- Memoria RAM: 1 GiB.
+- Fecha del despliegue: 1 de diciembre de 2026.
+- Estado actual de la instancia: Detenida (Stopped).
+- Dirección IPv4 pública durante las pruebas: 18.213.192.186.
 - Sistema operativo: Ubuntu Server 24.04 LTS.
-- Almacenamiento propuesto: 10 GiB gp3.
+- Tipo de instancia: t3.micro.
+- Capacidad de procesamiento: 2 vCPU.
+- Memoria RAM: 1 GiB.
+- Almacenamiento previsto: 10 GiB EBS gp3.
+
+La dirección IPv4 pública es dinámica, por lo que puede cambiar cuando se vuelva a iniciar la instancia.
+
+## 2. Recursos implementados en AWS
+
+Para el despliegue de SensorCampus se utilizaron los siguientes recursos:
+
 - VPC: sensorcampus-vpc.
-- Subred: sensorcampus-public-subnet.
-- Security Group: sensorcampus-sg.
-- Dirección IPv4 pública: Habilitada al crear.
-- Par de llaves: kp-sensorcampus.
-- Script de inicialización: infra/nube/user-data.sh.
+- CIDR de la VPC: 10.0.0.0/16.
+- Subred pública: sensorcampus-public-subnet.
+- CIDR de la subred pública: 10.0.0.0/20.
+- Subred privada: sensorcampus-private-subnet.
+- CIDR de la subred privada: 10.0.128.0/20.
+- Internet Gateway: sensorcampus-igw.
+- Tabla de enrutamiento pública: sensorcampus-rt-public.
+- Tabla de enrutamiento privada: sensorcampus-rt-private.
+- Tabla de enrutamiento principal: sensorcampus-rt-main.
+- Grupo de seguridad: sensorcampus-sg.
+- Instancia EC2: sensorcampus-ec2.
+- Par de llaves SSH: kp-sensorcampus.
 
-Datos pendientes de diligenciar:
+La instancia EC2 se encuentra ubicada en la subred pública. La subred privada se mantiene reservada para futuras ampliaciones de la arquitectura.
 
-- ID de instancia:
-- Dirección IPv4 pública:
-- Fecha de creación:
-- Fecha de despliegue:
-- Estado final:
+No se utilizaron NAT Gateway, Amazon RDS ni direcciones IP elásticas, con el propósito de reducir los costos del despliegue inicial.
 
-La instancia deberá permanecer detenida
-(Stopped), no terminada, después de finalizar
-las pruebas del Hito 1.
+## 3. Arquitectura de despliegue
 
-## 5. Arquitectura de ejecución
+SensorCampus se desplegó utilizando Docker Engine y Docker Compose sobre una instancia EC2 con Ubuntu Server.
 
-La aplicación se desplegará utilizando
-Docker Engine y Docker Compose.
+La implementación inicial está conformada por tres contenedores:
 
-### Servicio proxy
+### Proxy inverso — proxy
 
-- Tecnología: Nginx.
-- Puerto del contenedor: 80.
-- Puerto publicado: 80:80.
+- Tecnología: Nginx 1.27-alpine.
+- Puerto publicado: TCP 80.
+- Función: recibir solicitudes HTTP, servir la interfaz web y reenviar las solicitudes hacia la API REST.
 
-### Servicio api
+### API REST — api
 
-- Tecnología: Node.js y Express.
-- Puerto interno: 3000.
-- Puerto publicado: Ninguno.
+- Tecnología: Node.js 24-alpine y Express.
+- Puerto interno: TCP 3000.
+- Función: procesar solicitudes, consultar sensores y registrar mediciones ambientales.
+- No cuenta con un puerto publicado hacia internet.
 
-### Servicio db
+### Base de datos — db
 
-- Tecnología: PostgreSQL.
-- Puerto interno: 5432.
-- Puerto publicado: Ninguno.
-- Volumen persistente: pgdata.
+- Tecnología: PostgreSQL 17-alpine.
+- Puerto interno: TCP 5432.
+- Función: almacenar los sensores y las mediciones ambientales.
+- No cuenta con un puerto publicado hacia internet.
+- Utiliza el volumen persistente datos.
 
-Nginx será el único punto de entrada público
-de la aplicación.
+### Segmentación de redes Docker
 
-La API REST y PostgreSQL permanecerán aislados
-del acceso directo desde internet.
+Se implementaron tres redes independientes:
 
-Estado actual: Pendiente de implementación
-y despliegue.
+- publica: conectada al contenedor proxy.
+- aplicacion: conecta los contenedores proxy y api.
+- datos: conecta los contenedores api y db.
 
-## 6. Pruebas de funcionamiento y aislamiento
+Las redes aplicacion y datos se encuentran configuradas como internas, lo que permite limitar la comunicación de los componentes y evitar la exposición directa de los servicios de aplicación y almacenamiento.
 
-Las siguientes pruebas deberán realizarse
-desde un equipo externo a la instancia EC2.
+### Diagrama de arquitectura de despliegue
 
-### 6.1. Prueba de funcionamiento HTTP
+![Arquitectura de despliegue de SensorCampus](arquitectura/despliegue.png)
 
-Comando:
+## 4. Grupo de seguridad
 
-    curl.exe -i http://IP-PUBLICA/api/health
-
-Resultado esperado:
-
-- HTTP/1.1 200 OK.
-- Respuesta de la API REST mediante Nginx.
-
-Resultado obtenido: Pendiente.
-
-Evidencia: despliegue/prueba-health.png.
-
-### 6.2. Prueba de aislamiento de la API REST
-
-Comando:
-
-    curl.exe -m 5 http://IP-PUBLICA:3000/api/health
-
-Resultado esperado:
-
-- Tiempo de espera agotado (timeout).
-- Sin acceso directo a la API REST.
-
-Resultado obtenido: Pendiente.
-
-Evidencia: despliegue/prueba-3000.png.
-
-### 6.3. Prueba de aislamiento de PostgreSQL
-
-Comando en PowerShell:
-
-    Test-NetConnection IP-PUBLICA -Port 5432
-
-Resultado esperado:
-
-- TcpTestSucceeded: False.
-
-Resultado obtenido: Pendiente.
-
-Evidencia: despliegue/prueba-5432.png.
-
-### 6.4. Verificación de contenedores
-
-Comando dentro de EC2:
-
-    docker compose ps
-
-Resultado esperado:
-
-- Contenedor proxy en ejecución.
-- Contenedor api en ejecución y healthy.
-- Contenedor db en ejecución y healthy.
-- Únicamente el puerto 80 publicado al host.
-
-Resultado obtenido: Pendiente.
-
-Evidencia: despliegue/compose-ps.png.
-
-### 6.5. Detención y reactivación de EC2
-
-Después de realizar las pruebas, se deberá
-detener la instancia EC2.
-
-También se deberá verificar que la aplicación
-funcione nuevamente después de iniciar la
-instancia y utilizar su nueva dirección IP.
-
-Estado final esperado: Stopped.
-
-Resultado obtenido: Pendiente.
-
-Evidencia: despliegue/stopped.png.
-
-## 7. Estimación de costos
-
-La estimación utiliza los valores de referencia
-presentados por el profesor para us-east-1,
-considerando un disco gp3 de 10 GiB y 730 horas
-mensuales de funcionamiento.
-
-### Escenario 1: Instancia encendida
-
-- EC2 t3.micro: aproximadamente 7.60 USD/mes.
-- IPv4 pública: aproximadamente 3.65 USD/mes.
-- Almacenamiento gp3: aproximadamente 0.80 USD/mes.
-- NAT Gateway: 0 USD.
-- Balanceador administrado: 0 USD.
-
-Costo mensual estimado: 12.05 USD.
-
-### Escenario 2: Instancia detenida
-
-- Procesamiento EC2: 0 USD.
-- IPv4 pública automática liberada: 0 USD.
-- Almacenamiento gp3: aproximadamente 0.80 USD/mes.
-
-Costo mensual estimado: 0.80 USD.
-
-### Comparación con el RNF de costo
-
-- Presupuesto arquitectónico máximo: 20 USD/mes.
-- Costo estimado con instancia encendida: 12.05 USD.
-- Costo estimado con instancia detenida: 0.80 USD.
-
-Ambos escenarios se encuentran por debajo
-del umbral mensual definido en el RNF de costo.
-
-Estos valores son estimaciones y no representan
-una medición del consumo real.
-
-Los costos adicionales por transferencia de
-datos, respaldos, créditos de CPU excedentes
-u otros servicios deberán verificarse.
-
-### Consumo real de AWS
-
-- Fecha de consulta:
-- Consumo acumulado:
-- Saldo de créditos disponible:
-
-Pendiente de diligenciar después del despliegue.
-
-## 8. Evidencias de infraestructura
-
-### Mapa de recursos
-
-![Mapa de recursos AWS](despliegue/resource-map.png)
+El grupo de seguridad sensorcampus-sg controla las comunicaciones de entrada y salida de la instancia EC2.
 
 ### Reglas de entrada
 
-![Reglas de entrada](despliegue/security-group-inbound.png)
+- HTTP — TCP 80.
+  - Origen: 0.0.0.0/0.
+  - Justificación: permite acceder públicamente a la aplicación web mediante el proxy inverso Nginx.
+
+- SSH — TCP 22.
+  - Origen: dirección IPv4 pública autorizada del administrador con máscara /32.
+  - Justificación: permite administrar remotamente la instancia mediante autenticación con llave privada.
+
+No se configuraron reglas de entrada para los puertos TCP 3000 y TCP 5432, debido a que corresponden a servicios internos de la aplicación.
 
 ### Reglas de salida
 
+- Tipo: todo el tráfico.
+- Destino: 0.0.0.0/0.
+- Justificación: permite descargar las imágenes de Docker, instalar dependencias y realizar actualizaciones del sistema operativo.
+
+### Evidencia del grupo de seguridad
+
+![Reglas de entrada](despliegue/security-group-inbound.png)
+
 ![Reglas de salida](despliegue/security-group-outbound.png)
 
-### Detalles del grupo de seguridad
+## 5. Procedimiento de despliegue
 
-![Detalles del Security Group](despliegue/security-group-details.png)
+El despliegue se realizó mediante las siguientes actividades:
 
-### Etiquetas del grupo de seguridad
+1. Creación de la infraestructura de red en AWS.
+2. Configuración del grupo de seguridad.
+3. Creación del par de llaves SSH.
+4. Creación de la instancia EC2.
+5. Instalación automática de Docker mediante el script infra/nube/user-data.sh.
+6. Conexión remota a Ubuntu mediante SSH.
+7. Transferencia del código del repositorio oficial mediante SCP.
+8. Configuración del archivo .env en el servidor.
+9. Configuración del puerto HTTP 80.
+10. Construcción y ejecución de los contenedores mediante Docker Compose.
+11. Verificación del funcionamiento de la aplicación desde internet.
+12. Realización de pruebas de aislamiento de puertos.
+13. Detención de la instancia EC2 para reducir costos.
 
-![Etiquetas](despliegue/security-group-tags.png)
+El archivo .env y la llave privada SSH se mantienen fuera del repositorio por motivos de seguridad.
 
-## 9. Evidencias pendientes
+El comando utilizado para desplegar la aplicación fue:
 
-- compose-ps.png.
-- prueba-health.png.
-- prueba-3000.png.
-- prueba-5432.png.
-- stopped.png.
+```bash
+docker compose up -d --build
+```
 
-Estas evidencias serán incorporadas después
-del despliegue y la ejecución de las pruebas.
+Posteriormente, se verificó el estado de los servicios mediante:
 
-## 10. Documentos relacionados
+```bash
+docker compose ps
+```
 
-- [Plan de red](arquitectura/red.md)
-- [Diagrama de red](arquitectura/red.png)
-- [Diagrama de despliegue](arquitectura/despliegue.png)
-- [Requisitos no funcionales](rnf.md)
-- [Configuración de cuenta AWS](aws-cuenta.md)
+Los contenedores api y db presentaron estado healthy, mientras que el contenedor proxy se encontró en ejecución y con el puerto TCP 80 publicado.
 
-## 11. Conclusión
+## 6. Pruebas de funcionamiento y aislamiento
 
-La infraestructura básica de red de SensorCampus
-fue aprovisionada en AWS mediante una VPC
-personalizada, dos subredes, un Internet Gateway,
-tres tablas de enrutamiento y un grupo de seguridad.
+Las pruebas externas se realizaron desde un computador fuera de la instancia EC2, utilizando la dirección IPv4 pública asignada durante el despliegue.
 
-La configuración del grupo de seguridad permite
-restringir la exposición pública de los servicios
-internos de la aplicación.
+### Prueba 1. Acceso mediante Nginx
 
-La implementación de la instancia EC2,
-el despliegue de los contenedores y las pruebas
-de funcionamiento y aislamiento se encuentran
-pendientes de ejecución.
+Comando ejecutado:
+
+```bash
+curl -i http://18.213.192.186/api/health
+```
+
+- Resultado esperado: HTTP 200 OK.
+- Resultado obtenido: HTTP 200 OK.
+- Estado: satisfactorio.
+
+Esta prueba permite verificar que la API puede atender solicitudes externas a través del proxy inverso Nginx.
+
+![Prueba de funcionamiento de la API](despliegue/prueba-health.png)
+
+### Prueba 2. Aislamiento de la API REST
+
+Comando ejecutado:
+
+```bash
+curl --max-time 5 http://18.213.192.186:3000/api/health
+```
+
+- Resultado esperado: tiempo de espera agotado.
+- Resultado obtenido: conexión no establecida.
+- Estado: satisfactorio.
+
+La API REST no se encuentra expuesta directamente a internet, debido a que su puerto no está publicado en Docker ni autorizado en el grupo de seguridad.
+
+![Prueba de aislamiento del puerto 3000](despliegue/prueba-3000.png)
+
+### Prueba 3. Aislamiento de PostgreSQL
+
+Comando ejecutado desde PowerShell:
+
+```powershell
+Test-NetConnection 18.213.192.186 -Port 5432
+```
+
+- Resultado esperado: TcpTestSucceeded : False.
+- Resultado obtenido: TcpTestSucceeded : False.
+- Estado: satisfactorio.
+
+Esta prueba permite comprobar que la base de datos no puede recibir conexiones TCP directas desde internet.
+
+![Prueba de aislamiento del puerto 5432](despliegue/prueba-5432.png)
+
+## 7. Evidencias del despliegue
+
+### Mapa de recursos de la VPC
+
+El mapa de recursos permite identificar la VPC, las subredes, las tablas de enrutamiento y el Internet Gateway implementados.
+
+![Mapa de recursos de AWS](despliegue/resource-map.png)
+
+### Contenedores en ejecución
+
+Se comprobó que los tres servicios de SensorCampus se encontraban en funcionamiento.
+
+![Estado de Docker Compose](despliegue/compose-ps.png)
+
+### Aplicación funcionando en AWS
+
+Se verificó el acceso a la interfaz web mediante la dirección IPv4 pública de la instancia EC2.
+
+![SensorCampus funcionando en AWS](despliegue/sensorcampus-aws.png)
+
+### Instancia EC2 detenida
+
+Después de realizar las pruebas, se detuvo la instancia para reducir el consumo de recursos y conservar la infraestructura para la sustentación.
+
+![Instancia EC2 detenida](despliegue/stopped.png)
+
+## 8. Estimación de costos
+
+La estimación se realiza utilizando precios de referencia bajo demanda de AWS en la región us-east-1, sin aplicar créditos promocionales.
+
+Se considera un mes promedio de 730 horas y un volumen EBS gp3 de 10 GiB.
+
+### Instancia encendida durante todo el mes
+
+- Instancia EC2 t3.micro:
+  - Precio por hora: USD 0,0104.
+  - Costo mensual: USD 7,59.
+
+- Almacenamiento EBS gp3:
+  - Precio por GB al mes: USD 0,08.
+  - Capacidad: 10 GiB.
+  - Costo mensual: USD 0,80.
+
+- Dirección IPv4 pública:
+  - Precio por hora: USD 0,005.
+  - Costo mensual: USD 3,65.
+
+Costo mensual total estimado: USD 12,04.
+
+### Instancia detenida durante todo el mes
+
+- Procesamiento EC2: USD 0,00.
+- Dirección IPv4 pública de asignación automática: USD 0,00.
+- Almacenamiento EBS: USD 0,80.
+
+Costo mensual total estimado: USD 0,80.
+
+Los valores anteriores corresponden a una estimación y no incluyen impuestos, transferencia adicional de datos, excedentes de créditos de CPU u otros servicios que puedan generar cargos.
+
+### Comparación con el RNF de costo
+
+El requisito no funcional de costo establece un presupuesto máximo mensual de USD 20.
+
+El costo mensual estimado de USD 12,04 se encuentra por debajo del límite establecido, con un margen disponible de USD 7,96.
+
+Por lo tanto, la arquitectura inicial satisface el umbral económico según la estimación realizada, aunque su cumplimiento efectivo debe verificarse mediante los datos de facturación de AWS.
+
+### Consumo real
+
+- Consumo acumulado según AWS Billing: PENDIENTE DE CONSULTAR.
+- Fecha de consulta: PENDIENTE.
+
+### Estrategia de optimización
+
+Para reducir los costos se establecieron las siguientes medidas:
+
+- Utilizar una única instancia EC2 t3.micro.
+- Ejecutar los servicios mediante contenedores Docker.
+- Evitar servicios administrados innecesarios.
+- No utilizar NAT Gateway.
+- No asignar direcciones IP elásticas.
+- Detener la instancia cuando no se encuentre en uso.
+- Monitorear los costos mediante AWS Budgets, CloudWatch y Cost Anomaly Detection.
+
+## 9. Recuperación del despliegue
+
+La infraestructura se conserva en estado detenido para permitir su utilización durante la sustentación del proyecto.
+
+Para recuperar el servicio se debe iniciar la instancia EC2, consultar su nueva dirección IPv4 pública y verificar el estado de los contenedores.
+
+Si los contenedores no se inician automáticamente, se debe ejecutar:
+
+```bash
+cd ~/sensorcampus
+docker compose up -d
+```
+
+Posteriormente se debe comprobar el acceso a la aplicación mediante el puerto 80.
+
+Estado de la prueba de recuperación en AWS: pendiente de ejecución.
+
+## 10. Conclusión
+
+El despliegue inicial de SensorCampus permitió comprobar la ejecución de una aplicación contenerizada sobre una infraestructura de nube utilizando Amazon Web Services.
+
+La implementación presenta una separación entre el acceso público, la lógica de aplicación y el almacenamiento de datos mediante redes Docker independientes y reglas de seguridad en AWS.
+
+Las pruebas de funcionamiento y aislamiento permiten verificar que el acceso público se realiza mediante Nginx, sin exponer directamente los puertos de la API REST y PostgreSQL.
+
+La infraestructura implementada constituye la base para futuras ampliaciones de la arquitectura, incluyendo mecanismos de procesamiento asíncrono, almacenamiento en caché, observabilidad y escalabilidad.
+
+Finalmente, la instancia EC2 se mantiene detenida para reducir los costos y conservar los recursos necesarios para la sustentación del proyecto.
