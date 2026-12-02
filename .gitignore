@@ -1,3 +1,4 @@
+
 # Variables de entorno y credenciales
 .env
 .env.*
@@ -10,6 +11,9 @@
 
 # Dependencias de Node.js
 node_modules/
+
+# Archivos de despliegue
+app.tgz
 
 # Archivos temporales
 *.log
