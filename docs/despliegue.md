@@ -296,7 +296,27 @@ Posteriormente se debe comprobar el acceso a la aplicación mediante el puerto 8
 
 Estado de la prueba de recuperación en AWS: pendiente de ejecución.
 
-## 10. Conclusión
+## 10. Evidencias del despliegue en EC2 y pruebas de aislamiento
+
+A continuación se presentan las evidencias obtenidas durante el despliegue de la aplicación en Amazon EC2 y la ejecución de las pruebas de aislamiento de los servicios.
+
+### Capturas de evidencia
+
+![Evidencia 1](despliegue/evidencias-ec2/Evidencia-1.jpeg)
+
+![Evidencia 2](despliegue/evidencias-ec2/Evidencia-2.jpeg)
+
+![Evidencia 3](despliegue/evidencias-ec2/Evidencia-3.jpeg)
+
+![Evidencia 4](despliegue/evidencias-ec2/Evidencia-4.jpeg)
+
+![Evidencia 5](despliegue/evidencias-ec2/Evidencia-5.jpeg)
+
+![Evidencia 6](despliegue/evidencias-ec2/Evidencia-6.jpeg)
+
+![Evidencia 7](despliegue/evidencias-ec2/Evidencia-7.jpeg)
+
+## 11. Conclusión
 
 El despliegue inicial de SensorCampus permitió comprobar la ejecución de una aplicación contenerizada sobre una infraestructura de nube utilizando Amazon Web Services.
 
