@@ -1,0 +1,25 @@
+{
+  "grupo": 11,
+  "slug": "sensorcampus",
+  "nombre": "SensorCampus",
+  "dominio": "Monitoreo ambiental del campus",
+  "lema": "Los sensores reportan solos, haya o no usuarios conectados.",
+  "color": "#118ab2",
+  "recurso": {
+    "plural": "Sensores",
+    "singular": "Sensor",
+    "nombre": "Sensor",
+    "detalle": "Variable medida",
+    "categoria": "Ubicación",
+    "cantidad": "Última lectura"
+  },
+  "accion": {
+    "boton": "Registrar lectura",
+    "plural": "Lecturas",
+    "persona": "Origen (gateway)",
+    "modo": "fijar",
+    "monto": "Valor medido",
+    "unico": false,
+    "anonimo": false
+  }
+}

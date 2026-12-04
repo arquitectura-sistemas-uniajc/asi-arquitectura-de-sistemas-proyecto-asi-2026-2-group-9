@@ -1,0 +1,271 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="l-p91SXjcxCZ4AQeFMgJ">
+    <mxGraphModel dx="8576" dy="3206" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2900" pageHeight="1600" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;\nflowchart LR\n\n    %% ESTILOS DEL MODELO C4\n\n    classDef person fill:#08427B,stroke:#052E56,color:#FFFFFF,stroke-width:1.5px\n    classDef container fill:#166989,stroke:#153D50,color:#FFFFFF,stroke-width:1.5px\n    classDef external fill:#999999,stroke:#666666,color:#FFFFFF,stroke-width:1.5px\n    classDef database fill:#166989,stroke:#153D50,color:#FFFFFF,stroke-width:1.5px\n    classDef queue fill:#FF7900,stroke:#333333,color:#FFFFFF,stroke-width:1.5px\n\n    %% PERSONAS\n\n    publico[\&quot;Público general&lt;br/&gt;[Persona]&lt;br/&gt;&lt;br/&gt;Consulta los valores&lt;br/&gt;ambientales actuales\&quot;]:::person\n\n    administracion[\&quot;Administración del campus&lt;br/&gt;[Persona]&lt;br/&gt;&lt;br/&gt;Consulta indicadores y&lt;br/&gt;tendencias históricas\&quot;]:::person\n\n    mantenimiento[\&quot;Personal de mantenimiento&lt;br/&gt;[Persona]&lt;br/&gt;&lt;br/&gt;Consulta mediciones y&lt;br/&gt;atiende alertas ambientales\&quot;]:::person\n\n    %% SISTEMAS EXTERNOS\n\n    sensores[\&quot;Sensores ambientales simulados&lt;br/&gt;[Sistema externo: Python / SQLite]&lt;br/&gt;&lt;br/&gt;Genera mediciones de 20 sensores&lt;br/&gt;cada 15 segundos y conserva&lt;br/&gt;lecturas durante interrupciones\&quot;]:::external\n\n    notificaciones[\&quot;Servicio de notificaciones&lt;br/&gt;[Sistema externo simulado]&lt;br/&gt;&lt;br/&gt;Envía notificaciones de&lt;br/&gt;alertas ambientales\&quot;]:::external\n\n    %% LIMITE DEL SISTEMA\n\n    subgraph sensorCampus[\&quot;SensorCampus - Sistema de software\&quot;]\n\n        direction LR\n\n        %% INTERFAZ Y ACCESO\n\n        frontend[\&quot;Frontend web&lt;br/&gt;[Contenedor: HTML / CSS / JavaScript]&lt;br/&gt;&lt;br/&gt;Presenta valores actuales,&lt;br/&gt;históricos y alertas ambientales\&quot;]:::container\n\n        nginx[\&quot;Nginx&lt;br/&gt;[Contenedor: Nginx]&lt;br/&gt;&lt;br/&gt;Sirve archivos web y actúa como&lt;br/&gt;proxy inverso y balanceador\&quot;]:::container\n\n        %% API PRINCIPAL\n\n        api[\&quot;API REST&lt;br/&gt;[Contenedor: Node.js / Express]&lt;br/&gt;&lt;br/&gt;Recibe y valida mediciones.&lt;br/&gt;Atiende consultas ambientales\&quot;]:::container\n\n        %% PROCESAMIENTO ASINCRONO\n\n        rabbitmq([\&quot;RabbitMQ&lt;br/&gt;[Contenedor: RabbitMQ / AMQP]&lt;br/&gt;&lt;br/&gt;Cola durable de mediciones&lt;br/&gt;para procesamiento asíncrono\&quot;]):::queue\n\n        worker[\&quot;Procesador de lecturas&lt;br/&gt;[Contenedor: Node.js / amqplib]&lt;br/&gt;&lt;br/&gt;Procesa y almacena mediciones,&lt;br/&gt;genera agregaciones y evalúa alertas\&quot;]:::container\n\n        %% ALMACENAMIENTO\n\n        postgres[(\&quot;PostgreSQL&lt;br/&gt;[Contenedor: PostgreSQL]&lt;br/&gt;&lt;br/&gt;Almacena sensores,&lt;br/&gt;mediciones, agregaciones&lt;br/&gt;históricas y alertas\&quot;)]:::database\n\n        redis[(\&quot;Redis&lt;br/&gt;[Contenedor: Redis]&lt;br/&gt;&lt;br/&gt;Caché de consultas&lt;br/&gt;frecuentes\&quot;)]:::database\n\n        %% OBSERVABILIDAD\n\n        prometheus[\&quot;Prometheus&lt;br/&gt;[Contenedor: Prometheus]&lt;br/&gt;&lt;br/&gt;Recolecta métricas&lt;br/&gt;operativas del sistema\&quot;]:::container\n\n        grafana[\&quot;Grafana&lt;br/&gt;[Contenedor: Grafana]&lt;br/&gt;&lt;br/&gt;Visualiza métricas y el&lt;br/&gt;estado operativo del sistema\&quot;]:::container\n\n    end\n\n    %% RELACIONES DE LOS USUARIOS\n\n    publico --&gt;|\&quot;Consulta valores ambientales actuales&lt;br/&gt;[Interacción mediante navegador]\&quot;| frontend\n\n    administracion --&gt;|\&quot;Consulta indicadores e históricos&lt;br/&gt;[Interacción mediante navegador]\&quot;| frontend\n\n    mantenimiento --&gt;|\&quot;Consulta mediciones y alertas&lt;br/&gt;[Interacción mediante navegador]\&quot;| frontend\n\n    %% COMUNICACIONES DE ENTRADA\n\n    frontend --&gt;|\&quot;Solicita información ambiental&lt;br/&gt;[HTTP / JSON - TCP 80]\&quot;| nginx\n\n    sensores --&gt;|\&quot;Envía mediciones ambientales&lt;br/&gt;[HTTP / JSON - TCP 80]\&quot;| nginx\n\n    nginx --&gt;|\&quot;Redirige y balancea solicitudes&lt;br/&gt;[HTTP / JSON - TCP 3000]\&quot;| api\n\n    %% PROCESAMIENTO ASINCRONO\n\n    api --&gt;|\&quot;Publica mediciones y recibe confirmación&lt;br/&gt;[AMQP / TCP 5672]\&quot;| rabbitmq\n\n    worker --&gt;|\&quot;Consume mediciones y confirma procesamiento&lt;br/&gt;[AMQP / TCP 5672]\&quot;| rabbitmq\n\n    worker --&gt;|\&quot;Almacena mediciones, agregaciones y alertas&lt;br/&gt;[SQL / TCP 5432]\&quot;| postgres\n\n    worker --&gt;|\&quot;Solicita el envío de alertas ambientales&lt;br/&gt;[SMTP / TCP 587 - Propuesto]\&quot;| notificaciones\n\n    %% CONSULTAS Y CACHE\n\n    api --&gt;|\&quot;Lee y escribe resultados temporales&lt;br/&gt;[RESP / TCP 6379]\&quot;| redis\n\n    api --&gt;|\&quot;Consulta mediciones, históricos y alertas&lt;br/&gt;[SQL / TCP 5432]\&quot;| postgres\n\n    %% OBSERVABILIDAD\n\n    prometheus --&gt;|\&quot;Recolecta métricas de la API&lt;br/&gt;[HTTP / TCP 3000]\&quot;| api\n\n    prometheus --&gt;|\&quot;Recolecta métricas del procesamiento&lt;br/&gt;[HTTP / TCP 9101]\&quot;| worker\n\n    prometheus --&gt;|\&quot;Recolecta métricas de las colas&lt;br/&gt;[HTTP / TCP 15692]\&quot;| rabbitmq\n\n    grafana --&gt;|\&quot;Consulta métricas operativas&lt;br/&gt;[HTTP / TCP 9090]\&quot;| prometheus\n\n    nginx --&gt;|\&quot;Redirige acceso autorizado al monitoreo&lt;br/&gt;[HTTP / TCP 3000]\&quot;| grafana\n\n    %% ACCESO AL MONITOREO\n\n    mantenimiento --&gt;|\&quot;Consulta métricas técnicas si está autorizado&lt;br/&gt;[HTTP / TCP 80 vía Nginx]\&quot;| grafana\n\n    %% ESTILO DEL LIMITE DEL SISTEMA\n\n    style sensorCampus fill:#FFFFFF,stroke:#808080,stroke-width:1.5px,stroke-dasharray:8 5,color:#000000\n\n    %% ESTILO DE LAS RELACIONES\n\n    linkStyle default stroke:#808080,stroke-width:1.5px\n&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="9m9dHzJWq6Te5oIn8GgB-71">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=60 76 45 119;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font style=&quot;font-size: 27px;&quot;&gt;&lt;b style=&quot;&quot;&gt;SensorCampus - Sistema de software&lt;/b&gt;&lt;/font&gt;" mermaidId="n:sensorCampus" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1.5;verticalAlign=top;fillColor=default;strokeColor=#808080;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=8 5;fixDash=1;" mermaidBaseValue="SensorCampus - Sistema de software" id="9m9dHzJWq6Te5oIn8GgB-367">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;whiteSpace=nowrap;strokeWidth=2;verticalAlign=top;fillColor=#080808;strokeColor=light-dark(#585858,#585858);fontColor=light-dark(#000000,#000000);fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=8 5;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="1094" width="2113" x="-5246" y="-1487" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-151" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-97" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;curveGeometry=1;curved=1;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-74">
+          <mxGeometry relative="1" x="-0.0728" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-347" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-151" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Envía mediciones ambientales&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[HTTP / JSON - TCP 80]&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0982" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Sensores ambientales simulados&#xa;[Sistema externo: Python / SQLite]&#xa;&#xa;Genera mediciones de 20 sensores&#xa;cada 15 segundos y conserva&#xa;lecturas durante interrupciones" mermaidId="n:sensores" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#999999;strokeColor=#666666;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Sensores ambientales simulados&#xa;[Sistema externo: Python / SQLite]&#xa;&#xa;Genera mediciones de 20 sensores&#xa;cada 15 segundos y conserva&#xa;lecturas durante interrupciones" id="9m9dHzJWq6Te5oIn8GgB-97">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#999999;strokeColor=#666666;fontColor=light-dark(#FFFFFF,#FFFFFF);fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="263" width="162" x="-5639" y="-1526" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-155" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-73" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;curveGeometry=1;curved=1;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-74">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-352" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-155" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Solicita información ambiental&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[HTTP / JSON - TCP 80]&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1043" y="1" as="geometry">
+            <mxPoint x="10" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Frontend web&#xa;[Contenedor: HTML / CSS / JavaScript]&#xa;&#xa;Presenta valores actuales,&#xa;históricos y alertas ambientales" mermaidId="n:frontend" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Frontend web&#xa;[Contenedor: HTML / CSS / JavaScript]&#xa;&#xa;Presenta valores actuales,&#xa;históricos y alertas ambientales" id="9m9dHzJWq6Te5oIn8GgB-73">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="234" width="152" x="-5199" y="-1093.75" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-179" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-74" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;curveGeometry=1;curved=1;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-81">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-354" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-179" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Redirige acceso&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;autorizado al&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;monitoreo&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[HTTP / TCP 3000]&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.241" as="geometry">
+            <mxPoint x="-8" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-180" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-74" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;curveGeometry=1;curved=1;strokeColor=light-dark(#585858,#585858);">
+          <mxGeometry relative="1" x="0.3097" as="geometry">
+            <Array as="points">
+              <mxPoint x="-4616.9" y="-1030" />
+              <mxPoint x="-4616.9" y="-1260.3" />
+            </Array>
+            <mxPoint x="-3867.1099999999997" y="-1260.28" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-359" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-180" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Redirige y balancea solicitudes&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[HTTP / JSON - TCP 3000]&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0414" y="-2" as="geometry">
+            <mxPoint x="37" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Nginx&#xa;[Contenedor: Nginx]&#xa;&#xa;Sirve archivos web y actúa como&#xa;proxy inverso y balanceador" mermaidId="n:nginx" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Nginx&#xa;[Contenedor: Nginx]&#xa;&#xa;Sirve archivos web y actúa como&#xa;proxy inverso y balanceador" id="9m9dHzJWq6Te5oIn8GgB-74">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="213" width="152" x="-4866" y="-1079" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-183" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-75" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-76">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-361" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-183" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Publica mediciones&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;y recibe&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;confirmación&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[AMQP / TCP 5672]&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0339" y="-4" as="geometry">
+            <mxPoint x="12" y="13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="API REST&#xa;[Contenedor: Node.js / Express]&#xa;&#xa;Recibe y valida mediciones.&#xa;Atiende consultas ambientales" mermaidId="n:api" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="API REST&#xa;[Contenedor: Node.js / Express]&#xa;&#xa;Recibe y valida mediciones.&#xa;Atiende consultas ambientales" id="9m9dHzJWq6Te5oIn8GgB-75">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="234" width="152" x="-3909" y="-1322" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="RabbitMQ&#xa;[Contenedor: RabbitMQ / AMQP]&#xa;&#xa;Cola durable de mediciones&#xa;para procesamiento asíncrono" mermaidId="n:rabbitmq" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=1.5;fillColor=#FF7900;strokeColor=#333333;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="RabbitMQ&#xa;[Contenedor: RabbitMQ / AMQP]&#xa;&#xa;Cola durable de mediciones&#xa;para procesamiento asíncrono" id="9m9dHzJWq6Te5oIn8GgB-76">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=1.5;fillColor=#FF7900;strokeColor=#333333;fontColor=light-dark(#FFFFFF,#FFFFFF);fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;rotation=0;" vertex="1">
+            <mxGeometry height="234" width="171" x="-3338" y="-1016" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-185" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-77" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-76">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-3543.2" y="-738.7" />
+              <mxPoint x="-3543.2" y="-840.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-362" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-185" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Consume mediciones&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;y confirma&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;procesamiento&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[AMQP / TCP 5672]&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0403" as="geometry">
+            <mxPoint x="4" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-188" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-77" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-98">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-365" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-188" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Solicita el envío de&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;alertas ambientales&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[SMTP / TCP 587 - Propuesto]&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1452" as="geometry">
+            <mxPoint y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Procesador de lecturas&#xa;[Contenedor: Node.js / amqplib]&#xa;&#xa;Procesa y almacena mediciones,&#xa;genera agregaciones y evalúa alertas" mermaidId="n:worker" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Procesador de lecturas&#xa;[Contenedor: Node.js / amqplib]&#xa;&#xa;Procesa y almacena mediciones,&#xa;genera agregaciones y evalúa alertas" id="9m9dHzJWq6Te5oIn8GgB-77">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="277" width="152" x="-3909" y="-808" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="PostgreSQL&#xa;[Contenedor: PostgreSQL]&#xa;&#xa;Almacena sensores,&#xa;mediciones, agregaciones&#xa;históricas y alertas" mermaidId="n:postgres" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1.5;whiteSpace=wrap;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="PostgreSQL&#xa;[Contenedor: PostgreSQL]&#xa;&#xa;Almacena sensores,&#xa;mediciones, agregaciones&#xa;históricas y alertas" id="9m9dHzJWq6Te5oIn8GgB-78">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1.5;whiteSpace=wrap;fillColor=#166989;strokeColor=light-dark(#000000,#000000);fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="275" width="144" x="-3412" y="-684" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Redis&#xa;[Contenedor: Redis]&#xa;&#xa;Caché de consultas&#xa;frecuentes" mermaidId="n:redis" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1.5;whiteSpace=wrap;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Redis&#xa;[Contenedor: Redis]&#xa;&#xa;Caché de consultas&#xa;frecuentes" id="9m9dHzJWq6Te5oIn8GgB-79">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=1.5;whiteSpace=wrap;fillColor=#166989;strokeColor=light-dark(#000000,#000000);fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="213" width="144" x="-3412" y="-1322" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-187" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-76">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-358" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-187" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;span&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Recolecta métricas de las colas&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[HTTP / TCP 15692]&lt;/span&gt;&lt;/font&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0686" y="-7" as="geometry">
+            <mxPoint x="-48" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-189" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-77">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-357" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-189" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;span style=&quot;font-family: Recursive;&quot;&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Recolecta métricas&amp;nbsp;&lt;/font&gt;&lt;/span&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;del procesamiento&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[HTTP / TCP 9101]&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1106" y="-7" as="geometry">
+            <mxPoint x="7" y="23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-190" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-75">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-356" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-190" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Recolecta métricas de la API&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[HTTP / TCP 3000]&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1105" y="6" as="geometry">
+            <mxPoint x="11" y="22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Prometheus&#xa;[Contenedor: Prometheus]&#xa;&#xa;Recolecta métricas&#xa;operativas del sistema" mermaidId="n:prometheus" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Prometheus&#xa;[Contenedor: Prometheus]&#xa;&#xa;Recolecta métricas&#xa;operativas del sistema" id="9m9dHzJWq6Te5oIn8GgB-80">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="192" width="152" x="-4252" y="-995" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-191" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-81" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-80">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-355" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-191" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Consulta métricas&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;operativas&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[HTTP / TCP 9090]&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1711" y="-1" as="geometry">
+            <mxPoint x="10" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Grafana&#xa;[Contenedor: Grafana]&#xa;&#xa;Visualiza métricas y el&#xa;estado operativo del sistema" mermaidId="n:grafana" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Grafana&#xa;[Contenedor: Grafana]&#xa;&#xa;Visualiza métricas y el&#xa;estado operativo del sistema" id="9m9dHzJWq6Te5oIn8GgB-81">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#166989;strokeColor=#153D50;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;container=0;" vertex="1">
+            <mxGeometry height="192" width="152" x="-4581" y="-995" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-153" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-108" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);curveGeometry=1;curved=1;" target="9m9dHzJWq6Te5oIn8GgB-73">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-350" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-153" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Consulta indicadores e históricos&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[Interacción mediante navegador]&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.2446" y="-2" as="geometry">
+            <mxPoint x="16" y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-108" parent="9m9dHzJWq6Te5oIn8GgB-71" style="shape=actor;whiteSpace=wrap;html=1;fillColor=light-dark(#0050EF,#021342);fontColor=#ffffff;strokeColor=#001DBC;" value="" vertex="1">
+          <mxGeometry height="140.5" width="119" x="-5622.5" y="-1047" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-109" parent="9m9dHzJWq6Te5oIn8GgB-71" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FFFFFF);container=0;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;Administración del campus&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;[Persona]&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="100" x="-5613" y="-976" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-154" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-110" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);curveGeometry=1;curved=1;" target="9m9dHzJWq6Te5oIn8GgB-73">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-351" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-154" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Consulta mediciones y alertas&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[Interacción mediante navegador]&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0926" y="4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-192" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-110" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.25;entryY=1;entryDx=0;entryDy=0;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-81">
+          <mxGeometry relative="1" x="-0.7436" as="geometry">
+            <mxPoint x="-5282.1024662898135" y="-696.7371697059043" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-353" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-192" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Consulta métricas técnicas si está autorizado&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[HTTP / TCP 80 vía Nginx]&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1327" y="-4" as="geometry">
+            <mxPoint x="-55" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-110" parent="9m9dHzJWq6Te5oIn8GgB-71" style="shape=actor;whiteSpace=wrap;html=1;fillColor=light-dark(#0050EF,#021342);fontColor=#ffffff;strokeColor=#001DBC;" value="" vertex="1">
+          <mxGeometry height="140.5" width="119" x="-5622.5" y="-866" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-111" parent="9m9dHzJWq6Te5oIn8GgB-71" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FFFFFF);container=0;" value="&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;Personal de mantenimiento&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;[Persona]&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="100" x="-5613" y="-795" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-112" parent="9m9dHzJWq6Te5oIn8GgB-71" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FFFFFF);container=0;" value="&lt;span style=&quot;font-size: 7px;&quot;&gt;Monitorea las condiciones ambientales y atiende alertas&lt;/span&gt;" vertex="1">
+          <mxGeometry height="28" width="100" x="-5613" y="-762" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-113" parent="9m9dHzJWq6Te5oIn8GgB-71" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FFFFFF);container=0;" value="&lt;span style=&quot;font-size: 7px;&quot;&gt;Consulta indicadores y tendencias históricas&lt;/span&gt;" vertex="1">
+          <mxGeometry height="28" width="100" x="-5613" y="-943" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-152" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-114" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);curveGeometry=1;curved=1;" target="9m9dHzJWq6Te5oIn8GgB-73">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-349" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-152" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Consulta valores ambientales actuales&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[Interacción mediante navegador]&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1444" y="3" as="geometry">
+            <mxPoint x="8" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-114" parent="9m9dHzJWq6Te5oIn8GgB-71" style="shape=actor;whiteSpace=wrap;html=1;fillColor=light-dark(#0050EF,#021342);fontColor=#ffffff;strokeColor=#001DBC;" value="" vertex="1">
+          <mxGeometry height="140.5" width="119" x="-5622.5" y="-1226" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-115" parent="9m9dHzJWq6Te5oIn8GgB-71" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FFFFFF);container=0;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;Público general&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;[Persona]&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="24" width="82.75" x="-5604.37" y="-1157" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-116" parent="9m9dHzJWq6Te5oIn8GgB-71" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=light-dark(#000000,#FFFFFF);container=0;" value="&lt;span style=&quot;font-size: 7px;&quot;&gt;Consulta las condiciones ambientales &lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 7px; background-color: transparent;&quot;&gt;acutuales&lt;/span&gt;" vertex="1">
+          <mxGeometry height="24" width="82.75" x="-5604.37" y="-1122" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-182" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-75" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=5;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);" target="9m9dHzJWq6Te5oIn8GgB-79">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-360" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-182" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Lee y escribe resultados&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;temporales&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[RESP / TCP 6379]&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.2051" y="-1" as="geometry">
+            <mxPoint x="28" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-184" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-75" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);entryX=0;entryY=0.25;entryDx=0;entryDy=5;entryPerimeter=0;" target="9m9dHzJWq6Te5oIn8GgB-78">
+          <mxGeometry relative="1" x="0.0235" as="geometry">
+            <Array as="points">
+              <mxPoint x="-3642.3" y="-1146.5" />
+              <mxPoint x="-3642.3" y="-610.2" />
+            </Array>
+            <mxPoint x="-3463.29" y="-667.73" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-363" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-184" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Consulta mediciones,&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;históricos y&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;alertas&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[SQL / TCP 5432]&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.6538" y="-3" as="geometry">
+            <mxPoint x="17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-186" edge="1" parent="9m9dHzJWq6Te5oIn8GgB-71" source="9m9dHzJWq6Te5oIn8GgB-77" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#585858,#585858);entryX=0;entryY=0.75;entryDx=0;entryDy=-5;entryPerimeter=0;" target="9m9dHzJWq6Te5oIn8GgB-78">
+          <mxGeometry relative="1" x="-0.0011" as="geometry">
+            <Array as="points">
+              <mxPoint x="-3717.3" y="-600.2" />
+              <mxPoint x="-3717.3" y="-482.70000000000005" />
+            </Array>
+            <mxPoint x="-3528.91" y="-482.75" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9m9dHzJWq6Te5oIn8GgB-364" connectable="0" parent="9m9dHzJWq6Te5oIn8GgB-186" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;Almacena mediciones,&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;agregaciones y alertas&lt;/span&gt;&lt;br style=&quot;font-family: Recursive;&quot;&gt;&lt;span style=&quot;font-family: Recursive;&quot;&gt;[SQL / TCP 5432]&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.162" y="4" as="geometry">
+            <mxPoint x="19" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="Servicio de notificaciones&#xa;[Sistema externo simulado]&#xa;&#xa;Envía notificaciones de&#xa;alertas ambientales" mermaidId="n:notificaciones" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#999999;strokeColor=#666666;fontColor=#FFFFFF;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Servicio de notificaciones&#xa;[Sistema externo simulado]&#xa;&#xa;Envía notificaciones de&#xa;alertas ambientales" id="9m9dHzJWq6Te5oIn8GgB-98">
+          <mxCell parent="9m9dHzJWq6Te5oIn8GgB-71" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#999999;strokeColor=#666666;fontColor=light-dark(#FFFFFF,#FFFFFF);fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="234" width="152" x="-3909" y="-372" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
